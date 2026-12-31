@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#edf1f7">
+<title>YKS Takip | Deneme ve Tercih Paneli</title>
+<link rel="stylesheet" href="stil.css">
+<script defer src="veri.js"></script>
+<script defer src="hedefler.js"></script>
+<script defer src="panel.js"></script>
+</head>
+<body>
+<header class="top"><div class="shell bar"><a class="logo" href="#baslangic"><span>↗</span> YKS Takip</a><nav aria-label="Sayfa bölümleri"><a href="#denemeler">Denemeler</a><a href="#tercihler">Tercihler</a></nav></div></header>
+<main class="shell" id="baslangic">
+<section class="hero" aria-labelledby="title">
+<div><p class="eyebrow">SAYISAL · YKS HAZIRLIK</p><h1 id="title">Deneme ve tercih paneli</h1><p>Netlerindeki değişimi izle ve sonuçlarını hedeflerinle karşılaştır.</p></div>
+<div id="hero-summary" class="hero-summary"></div>
+</section>
+<section id="denemeler">
+<div class="section-head"><h2>Deneme istatistikleri</h2><div class="tabs" role="group" aria-label="Oturum seçimi"><button data-mode="tyt" aria-pressed="true">TYT</button><button data-mode="ayt" aria-pressed="false">AYT</button><button data-mode="combined" aria-pressed="false">TYT + AYT</button></div></div>
+<div id="metrics" class="metrics" aria-live="polite"></div>
+<div class="analysis">
+<article class="card chart-card"><div class="section-head"><div><h3 id="chart-title">Net eğilimi</h3><p id="chart-note" class="muted"></p></div><label class="sr" for="period">Grafik aralığı</label><select id="period"><option value="15">Son 15</option><option value="all">Tümü</option></select></div>
+<div class="plot"><canvas id="chart" role="img" aria-labelledby="chart-title chart-note"></canvas></div><div id="legend" class="legend"></div></article>
+<article class="card subjects-card"><h3>Ders ortalamaları</h3><p class="muted" id="subjects-note"></p><div id="subjects"></div></article>
+</div>
+<details class="card history"><summary>Deneme geçmişi <span id="history-count"></span></summary><div class="table-scroll" tabindex="0"><table id="exam-table"></table></div></details>
+</section>
+<section id="tercihler">
+<div class="section-head"><h2>Hedefe yakınlık</h2></div>
+<article id="bilkent-goal" class="card target" hidden>
+<div class="section-head"><div><p class="eyebrow accent">YERLEŞTİRME HEDEFİ</p><h3 id="target-program"></h3><p class="muted" id="target-university"></p></div><p id="bilkent-cutoff"></p></div>
+<label class="target-picker" for="target-select">Tercih programı <select id="target-select"></select></label>
+<div id="bilkent-nets" class="target-nets"></div>
+<section class="target-priority" aria-labelledby="bilkent-priority-heading">
+<h4 id="bilkent-priority-heading" class="target-heading">Çalışma öncelikleri</h4>
+<p class="muted">Son 5 deneme ortalaman ile seçilen aday profili arasındaki net açıkları.</p>
+<ol id="bilkent-priorities"></ol>
+<p id="bilkent-priority-empty" class="muted" hidden>Karşılaştırılabilen kayıtlarda net açığı görünmüyor.</p>
+</section>
+<h4 id="bilkent-tyt-heading" class="target-heading">TYT net farkı derslere göre</h4>
+<div class="table-scroll" tabindex="0" aria-labelledby="bilkent-tyt-heading"><table id="bilkent-tyt-subjects" aria-labelledby="bilkent-tyt-heading"></table></div>
+<h4 id="bilkent-tyt-social-heading" class="target-heading">TYT Sosyal Bilimler ders ortalamaları</h4>
+<div class="table-scroll" tabindex="0" aria-labelledby="bilkent-tyt-social-heading"><table id="bilkent-tyt-social" aria-labelledby="bilkent-tyt-social-heading"></table></div>
+<p class="muted"><span id="target-social-note"></span></p>
+<h4 id="bilkent-tyt-science-heading" class="target-heading">TYT Fen Bilimleri net farkı</h4>
+<div class="table-scroll" tabindex="0" aria-labelledby="bilkent-tyt-science-heading"><table id="bilkent-tyt-science" aria-labelledby="bilkent-tyt-science-heading"></table></div>
+<p class="muted"><span id="target-science-note"></span></p>
+<h4 id="bilkent-ayt-heading" class="target-heading">AYT net farkı derslere göre</h4>
+<div class="table-scroll" tabindex="0" aria-labelledby="bilkent-ayt-heading"><table id="bilkent-ayt-subjects" aria-labelledby="bilkent-ayt-heading"></table></div>
+<p class="muted">Son 5 geçerli deneme ortalaman, kaynakta belirtilen yılın son yerleşen aday profiliyle karşılaştırılır. Sınav zorluğu ve OBP yerleştirmeyi etkiler.</p>
+<p class="target-sources"><a id="target-net-source">Aday netleri kaynağı</a> <a id="target-cutoff-source" hidden>Taban verisi kaynağı</a></p>
+<p id="bilkent-rank" class="result" aria-live="polite"></p>
+</article>
+<div class="goal-grid">
+<article class="card"><p class="eyebrow accent">KİŞİSEL NET HEDEFİ</p><h3 id="goal-name"></h3><p class="muted">Son 5 geçerli oturumun ortalamasıyla karşılaştırılır.</p>
+<div class="fields"><label>TYT hedef neti<input id="goal-tyt" type="number" min="0" max="120" step="0.25" placeholder="Belirle"></label><label>AYT hedef neti<input id="goal-ayt" type="number" min="0" max="80" step="0.25" placeholder="Belirle"></label></div><div id="goal-result" class="result" aria-live="polite"></div>
+</article>
+<article class="card"><p class="eyebrow accent">TERCİH KARŞILAŞTIRMASI</p><h3>SAY başarı sırası</h3><p class="muted">Y-SAY sıranı girerek tercih listesindeki taban sıralarla arandaki farkı gör.</p>
+<label class="rank-field" for="rank">Y-SAY sıran<input id="rank" type="number" min="1" step="1" placeholder="Örn. 1200"></label><div id="rank-result" class="result" aria-live="polite"></div>
+</article></div>
+<article class="card preference" id="hedef-karsilastirma">
+<h3 id="closeness-title">Hedef yakınlığı sıralaması</h3>
+<p class="muted" id="closeness-summary"></p>
+<p class="muted">Her oturumda adayın neti ile son 5 deneme ortalaman arasındaki açık hesaplanır. Mesafe bu iki açığın toplamıdır. Bir oturumdaki fazla net diğerindeki açığı kapatmaz. Eşit mesafede tercih sırası kullanılır. Bu tablo geçmiş aday profillerine göre net farkını gösterir.</p>
+<div class="table-scroll" tabindex="0" aria-labelledby="closeness-title"><table id="closeness-table" aria-labelledby="closeness-title"></table></div>
+</article>
+<article class="card preference"><div class="section-head"><div><h3>Tercih listesi</h3><p class="muted" id="pref-count"></p></div><label class="sr" for="search">Tercih ara</label><input type="search" id="search" placeholder="Üniversite, bölüm veya şehir ara"></div><div class="table-scroll" tabindex="0"><table id="pref-table"></table></div></article>
+</section>
+</main>
+<footer class="shell">Kaynaklar: Deneme Analiz.xlsx ve Tercih Listem.xlsx</footer>
+</body></html>
+
+
+
+
+
+
+
+
+
