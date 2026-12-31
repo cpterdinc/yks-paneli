@@ -240,9 +240,12 @@ function renderTarget() {
   }).join("");
 }
 
-function targetLink(p) {
+function targetLink(p, shortName = false) {
+  const university = shortName
+    ? p.university.replace(/\s+\([^()]+\)$/, "").replace(/(^|[\s-])ÜNİVERSİTESİ(?=$|[\s-])/g, "").trim()
+    : p.university;
   return '<a class="target-link" href="#bilkent-goal" data-target="' + escape(p.code) + '">' +
-    escape(p.university) + '</a><small>' + escape(p.program) + ' · ' + escape(p.city) + '</small>';
+    escape(university) + '</a><small>' + escape(p.program) + ' · ' + escape(p.city) + '</small>';
 }
 
 function renderCloseness() {
@@ -264,9 +267,9 @@ function renderCloseness() {
   $("closeness-summary").textContent = ranked.length + " / " + preferences.length +
     " program karşılaştırıldı · Son 5 deneme ortalaman " + fmt(tytAverage) + " TYT ve " + fmt(aytAverage) + " AYT";
   const rows = ranked.map(({p, profile, tytGap, aytGap, distance}, i) =>
-    [fmt(i + 1), targetLink(p), fmt(profile.year), fmt(tytGap), fmt(aytGap), "<strong>" + fmt(distance) + "</strong>"]
+    [fmt(i + 1), targetLink(p, true), fmt(profile.year), fmt(tytGap), fmt(aytGap), "<strong>" + fmt(distance) + "</strong>"]
   );
-  for (const [p, profile] of unavailable) rows.push(["—", targetLink(p), fmt(profile?.year), "—", "—", "—"]);
+  for (const [p, profile] of unavailable) rows.push(["—", targetLink(p, true), fmt(profile?.year), "—", "—", "—"]);
   $("closeness-table").innerHTML = table(["Sıra", "Üniversite / Program", "Aday yılı", "TYT açığı", "AYT açığı", "Toplam net açığı"], rows);
 }
 
@@ -331,6 +334,7 @@ $("pref-table").addEventListener("click", openTarget);
 $("closeness-table").addEventListener("click", openTarget);
 renderCloseness();
 renderTarget();
+
 
 
 
