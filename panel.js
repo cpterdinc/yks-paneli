@@ -240,12 +240,20 @@ function renderTarget() {
   }).join("");
 }
 
+const shortUniversityNames = {
+  "ACIBADEM MEHMET ALİ AYDINLAR": "ACIBADEM",
+  "İSTANBUL MEDİPOL": "MEDİPOL",
+  "İSTANBUL-CERRAHPAŞA": "CERRAHPAŞA",
+  "ORTA DOĞU TEKNİK": "ODTÜ",
+  "İSTANBUL TEKNİK": "İTÜ"
+};
+
 function targetLink(p, shortName = false) {
   const university = shortName
     ? p.university.replace(/^İHSAN DOĞRAMACI\s+(?=BİLKENT\b)/, "").replace(/\s+\([^()]+\)$/, "").replace(/(^|[\s-])ÜNİVERSİTESİ(?=$|[\s-])/g, "").trim()
     : p.university;
   return '<a class="target-link" href="#bilkent-goal" data-target="' + escape(p.code) + '">' +
-    escape(university) + '</a><small>' + escape(p.program) + ' · ' + escape(p.city) + '</small>';
+    escape(shortName ? shortUniversityNames[university] ?? university : university) + '</a><small>' + escape(p.program) + ' · ' + escape(p.city) + '</small>';
 }
 
 function renderCloseness() {
