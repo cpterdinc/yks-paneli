@@ -242,7 +242,7 @@ function renderTarget() {
 
 function targetLink(p, shortName = false) {
   const university = shortName
-    ? p.university.replace(/\s+\([^()]+\)$/, "").replace(/(^|[\s-])ÜNİVERSİTESİ(?=$|[\s-])/g, "").trim()
+    ? p.university.replace(/^İHSAN DOĞRAMACI\s+(?=BİLKENT\b)/, "").replace(/\s+\([^()]+\)$/, "").replace(/(^|[\s-])ÜNİVERSİTESİ(?=$|[\s-])/g, "").trim()
     : p.university;
   return '<a class="target-link" href="#bilkent-goal" data-target="' + escape(p.code) + '">' +
     escape(university) + '</a><small>' + escape(p.program) + ' · ' + escape(p.city) + '</small>';
