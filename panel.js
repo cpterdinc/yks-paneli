@@ -245,7 +245,8 @@ const shortUniversityNames = {
   "İSTANBUL MEDİPOL": "MEDİPOL",
   "İSTANBUL-CERRAHPAŞA": "CERRAHPAŞA",
   "ORTA DOĞU TEKNİK": "ODTÜ",
-  "İSTANBUL TEKNİK": "İTÜ"
+  "İSTANBUL TEKNİK": "İTÜ",
+  "TOBB EKONOMİ VE TEKNOLOJİ": "TOBB ETÜ"
 };
 
 function targetLink(p, shortName = false) {
