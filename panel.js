@@ -12,7 +12,7 @@ const data = {
   combined: exams.filter(e => e.tyt && e.ayt)
 };
 const labels = {
-  tyt: [["Türkçe",40],["Matematik",40],["Sosyal Bilimler",20],["Fen Bilimleri",20]],
+  tyt: [["Türkçe",40],["Matematik",40],["Sosyal",20],["Fen",20]],
   ayt: [["Matematik",40],["Fizik",14],["Kimya",13],["Biyoloji",13]]
 };
 const targetSelect = $("target-select");
@@ -121,7 +121,7 @@ function renderExams() {
     const title = [e.name,e.detail].filter(Boolean).map(escape).join(" · ") || escape(e.type);
     const record = mode === "combined" ? [e.tyt.net,e.ayt.net,net(e)].map(fmt)
       : [s.correct,s.wrong,s.net,s.points].map(fmt).concat(escape(s.rank || "—"));
-    return [dateLabel(e.date),title + '<small>' + escape(e.center) + '</small>', ...record];
+    return [dateLabel(e.date),title + '<small>' + escape(e.center?.replace(/\s+bilimleri?\b/giu, '').trim()) + '</small>', ...record];
   }));
   drawChart();
 }
@@ -193,10 +193,10 @@ function renderTarget() {
   const socialAverage = avg(recentTyt.map(e => e.tyt.subjects[2]).filter(value => value != null));
   const fullSocial = socialReference === 20;
   $("target-social-note").textContent = fullSocial
-    ? "Adayın 20 Sosyal Bilimler neti dört derste de tam nete karşılık gelir."
-    : "Kaynakta Sosyal Bilimler için toplam net yer alıyor. Fark toplam satırında gösterilir.";
-  if (!fullSocial) addPriority("TYT Sosyal Bilimler (toplam)", socialAverage, socialReference);
-  const socialRows = ["Tarih", "Coğrafya", "Felsefe", "Din Kültürü ve Ahlak Bilgisi"].map((label, i) => {
+    ? "Adayın 20 Sosyal neti dört derste de tam nete karşılık gelir."
+    : "Kaynakta Sosyal için toplam net yer alıyor. Fark toplam satırında gösterilir.";
+  if (!fullSocial) addPriority("TYT Sosyal (toplam)", socialAverage, socialReference);
+  const socialRows = ["Tarih", "Coğrafya", "Felsefe", "Din"].map((label, i) => {
     const values = recentTyt.map(e => e.tyt.social?.[i]);
     const average = values.every(value => value != null) ? avg(values) : null;
     const reference = fullSocial ? 5 : null;
@@ -210,9 +210,9 @@ function renderTarget() {
   const fullScience = scienceReference === 20;
   $("target-science-note").textContent = fullScience
     ? "Adayın 20 Fen neti üç branşta da tam nete karşılık gelir."
-    : "Kaynakta Fen Bilimleri için toplam net yer alıyor. Fark toplam satırında gösterilir.";
+    : "Kaynakta Fen için toplam net yer alıyor. Fark toplam satırında gösterilir.";
   const scienceAverage = avg(recentTyt.map(e => e.tyt.subjects[3]).filter(value => value != null));
-  if (!fullScience) addPriority("TYT Fen Bilimleri (toplam)", scienceAverage, scienceReference);
+  if (!fullScience) addPriority("TYT Fen (toplam)", scienceAverage, scienceReference);
   const science = [["Fizik", 7], ["Kimya", 7], ["Biyoloji", 6]];
   $("bilkent-tyt-science").innerHTML = table(
     ["Ders", "Son 5 ortalaman", candidateHeader, "Net farkı"],
